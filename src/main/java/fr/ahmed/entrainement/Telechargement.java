@@ -26,33 +26,31 @@ public final class Telechargement {
 
     /** Dans l'ordre d'une vraie run. L'empreinte porte sur le contenu, pas sur le zip, que GitHub peut recompresser. */
     enum Carte {
-        PORTAIL("portal", "Portal Practice", "Mescht", "Portail du Nether", "Nether Portal", "flint_and_steel",
+        PORTAIL("portal", "Portal Practice", "Mescht", "flint_and_steel",
                 "https://github.com/Mescht/Portal-Practice/archive/33d277472751deb001587d6c5c7025d73c9d54f2.zip", 4483224,
                 "bef42a891daaad36821c31e3cf16d49d6e08535889d26088dd2fa731e90922a9"),
-        BASTIONS("LBP3", "Bastion Practice", "LlamaPag", "Bastions", "Bastions", "gold_ingot",
+        BASTIONS("LBP3", "Bastion Practice", "LlamaPag", "gold_ingot",
                 "https://github.com/LlamaPag/bastion/releases/download/3.15.0/LBP.3.15.0.zip", 26327558,
                 "5efbae840a873138f8f4363a53b1147823b3f940a0d11e6cb6d611cbf03b109a"),
-        BLAZES("blaze", "Blaze Practice", "Mescht", "Blazes", "Blazes", "blaze_rod",
+        BLAZES("blaze", "Blaze Practice", "Mescht", "blaze_rod",
                 "https://github.com/Mescht/Blaze-Practice/releases/download/v1.1.0/Blaze.Practice.v1.1.0.zip", 3742011,
                 "3c1b983a7ac02106ad382bd6ac67ba5295d89fe6560a0e4fc861f3e3ce55404a"),
-        DRAGON("end-practice-map", "End Practice", "ryguy2k4", "Dragon", "Dragon", "ender_eye",
+        DRAGON("end-practice-map", "End Practice", "ryguy2k4", "ender_eye",
                 "https://github.com/ryguy2k4/ryguy2k4endpractice/releases/download/v3.4.0/_Ryguy2k4_End_Practice_v3.4.0-1.16.1.zip", 15571365,
                 "1c570b6ddb4edfb1a6be24d91e516cb13d0d2bd805fbd8de96fa8d7b77b542fb");
 
         /** Datapack qui permet de reconnaître la map, quel que soit le nom du monde. */
         final String datapack;
-        final String dossier, auteur, fr, en, objet;
+        final String dossier, auteur, objet;
         private final String url, empreinte;
         final int taille;
         volatile Etat etat = Etat.ABSENTE;
         volatile int pourcent;
 
-        Carte(String datapack, String dossier, String auteur, String fr, String en, String objet, String url, int taille, String empreinte) {
+        Carte(String datapack, String dossier, String auteur, String objet, String url, int taille, String empreinte) {
             this.datapack = datapack;
             this.dossier = dossier;
             this.auteur = auteur;
-            this.fr = fr;
-            this.en = en;
             this.objet = objet;
             this.url = url;
             this.taille = taille;

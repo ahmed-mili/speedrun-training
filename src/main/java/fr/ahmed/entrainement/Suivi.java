@@ -72,20 +72,20 @@ public final class Suivi {
         int avant = Runs.record(map, type);
         Runs.ajouter(r);
 
-        String nom = type + Langue.t(" : ", ": ") + Maps.temps(ticks);
+        String nom = type + ": " + Maps.temps(ticks);
         if (!r.compte()) {
-            String manque = map.equals("blazes") ? r.batons + "/" + Runs.BATONS + Langue.t(" bâtons", " blaze rods")
-                    : r.perles + "/" + Runs.PERLES + Langue.t(" perles, ", " pearls, ") + r.obsidiennes + "/" + Runs.OBSIDIENNES + Langue.t(" obsidiennes", " obsidian");
-            j.sendMessage(new LiteralText(nom + Langue.t(", non compté (", ", not counted (") + manque + ")").formatted(Formatting.GRAY), false);
+            String manque = map.equals("blazes") ? r.batons + "/" + Runs.BATONS + " blaze rods"
+                    : r.perles + "/" + Runs.PERLES + " pearls, " + r.obsidiennes + "/" + Runs.OBSIDIENNES + " obsidian";
+            j.sendMessage(new LiteralText(nom + ", not counted (" + manque + ")").formatted(Formatting.GRAY), false);
         } else if (avant == 0 || ticks < avant) {
-            j.sendMessage(new LiteralText(Langue.t("Nouveau record ! ", "New record! ") + nom + (avant == 0 ? "" : Langue.t(" (avant : ", " (was ") + Maps.temps(avant) + ")")).formatted(Formatting.GREEN), false);
+            j.sendMessage(new LiteralText("New record! " + nom + (avant == 0 ? "" : " (was " + Maps.temps(avant) + ")")).formatted(Formatting.GREEN), false);
         } else {
-            j.sendMessage(new LiteralText(nom + Langue.t(" (record : ", " (record: ") + Maps.temps(avant) + ")").formatted(Formatting.GRAY), false);
+            j.sendMessage(new LiteralText(nom + " (record: " + Maps.temps(avant) + ")").formatted(Formatting.GRAY), false);
         }
         int m = r.compte() ? Runs.moyenne(map, type) : 0;
         if (m > 0) {
-            j.sendMessage(new LiteralText(Langue.t("Moyenne des 10 derniers : ", "Average of the last 10: ") + Maps.temps(m)
-                    + Langue.t(", essai n° ", ", run #") + Runs.essais(map, type)).formatted(Formatting.DARK_GRAY), false);
+            j.sendMessage(new LiteralText("Average of the last 10: " + Maps.temps(m)
+                    + ", run #" + Runs.essais(map, type)).formatted(Formatting.DARK_GRAY), false);
         }
     }
 

@@ -124,6 +124,7 @@ public class MenuScreen extends EcranMod {
                 f.niveau = s;
                 f.carte = Maps.carte(dossier);
                 f.nom = s.getDisplayName();
+                if (f.carte != null) f.sousTitre = f.carte.dossier; // une copie de la map, sous un autre nom
                 f.lignes = Maps.monde(dossier);
                 f.icone = icone(dossier.resolve("icon.png"), s.getName());
                 if (f.carte == null || trouvees.containsKey(f.carte)) autres.add(f);
@@ -138,8 +139,8 @@ public class MenuScreen extends EcranMod {
             Fiche f = trouvees.getOrDefault(c, new Fiche());
             if (f.niveau == null && c.etat == Etat.PRETE) c.etat = Etat.ABSENTE; // supprimée depuis
             f.carte = c;
-            f.nom = Langue.t(c.fr, c.en);
-            f.sousTitre = c.dossier + Langue.t(" par ", " by ") + c.auteur;
+            f.nom = c.dossier;
+            f.sousTitre = "by " + c.auteur;
             maps.add(f);
         }
     }
@@ -199,18 +200,18 @@ public class MenuScreen extends EcranMod {
     private String etat(Carte c, int place) {
         String s = etat(c);
         if (textRenderer.getWidth(s) <= place) return s;
-        return c.etat == Etat.TELECHARGE ? c.pourcent + " %" : c.etat == Etat.ERREUR ? Langue.t("Réessayer", "Retry") : Langue.t("Télécharger", "Download");
+        return c.etat == Etat.TELECHARGE ? c.pourcent + "%" : c.etat == Etat.ERREUR ? "Retry" : "Download";
     }
 
     private static String etat(Carte c) {
         String mo = String.valueOf(Math.round(c.taille / 1e6));
         switch (c.etat) {
-            case ATTENTE: return Langue.t("En attente", "Waiting");
-            case TELECHARGE: return Langue.t("Téléchargement ", "Downloading ") + c.pourcent + " %";
+            case ATTENTE: return "Waiting";
+            case TELECHARGE: return "Downloading " + c.pourcent + "%";
             case INSTALLE:
-            case PRETE: return Langue.t("Installation", "Installing");
-            case ERREUR: return Langue.t("Échec, clique pour réessayer", "Failed, click to retry");
-            default: return Langue.t("Télécharger (" + mo + " Mo)", "Download (" + mo + " MB)");
+            case PRETE: return "Installing";
+            case ERREUR: return "Failed, click to retry";
+            default: return "Download (" + mo + " MB)";
         }
     }
 
@@ -242,7 +243,7 @@ public class MenuScreen extends EcranMod {
                 int place = width - 50, faits = Maps.faits(fiche.lignes).size();
                 int yn = y + (absente || faits > 0 ? 7 : 12);
                 textRenderer.drawWithShadow(m, textRenderer.trimToWidth(fiche.nom, place), x + 44, yn, couleurNom);
-                textRenderer.drawWithShadow(m, textRenderer.trimToWidth(fiche.carte == null ? "" : fiche.carte.dossier, place), x + 44, yn + 11, Habillage.GRIS);
+                textRenderer.drawWithShadow(m, textRenderer.trimToWidth(fiche.sousTitre, place), x + 44, yn + 11, Habillage.GRIS);
                 if (absente) textRenderer.drawWithShadow(m, etat(fiche.carte, place), x + 44, y + 29, Habillage.OR);
                 else if (faits > 0) textRenderer.drawWithShadow(m, Maps.nombre(faits), x + 44, y + 29, Habillage.VERT);
                 if (absente) barre(m, x + 44, y + 39, place);

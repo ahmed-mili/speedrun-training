@@ -89,7 +89,7 @@ public final class Runs {
     static String progres(String map, String type) {
         int n = essais(map, type), m = moyenne(map, type);
         if (n == 0) return "";
-        return (m == 0 ? "" : Langue.t("moyenne ", "average ") + Maps.temps(m) + " · ") + n + (n > 1 ? Langue.t(" essais", " runs") : Langue.t(" essai", " run"));
+        return (m == 0 ? "" : "average " + Maps.temps(m) + " · ") + n + (n > 1 ? " runs" : " run");
     }
 
     /** Meilleur temps en ticks, 0 s'il n'y en a pas. */

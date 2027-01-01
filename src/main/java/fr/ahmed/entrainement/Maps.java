@@ -119,10 +119,10 @@ public final class Maps {
         Variante m = n.meilleure();
         if (n.nom.equals("Portal Break")) return l; // réussi ou raté, la map ne le chronomètre pas
         if (m == null) {
-            l.add(new LiteralText(Langue.t("Pas encore de record", "No record yet")).formatted(Formatting.DARK_GRAY));
+            l.add(new LiteralText("No record yet").formatted(Formatting.DARK_GRAY));
             return l;
         }
-        l.add(new LiteralText(Langue.t("Record : ", "Record: ")).formatted(Formatting.GRAY).append(new LiteralText(temps(m.record)).formatted(Formatting.GREEN))
+        l.add(new LiteralText("Record: ").formatted(Formatting.GRAY).append(new LiteralText(temps(m.record)).formatted(Formatting.GREEN))
                 .append(n.variantes.size() > 1 ? " (" + m.nom + ")" : ""));
         List<String[]> tableau = new ArrayList<>();
         for (Variante v : n.variantes) if (v.active || v.record > 0) tableau.add(new String[]{v.nom, v.record > 0 ? temps(v.record) : "-"});

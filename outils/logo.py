@@ -14,9 +14,11 @@ def bloc(x, y, w, h, c):
 
 bloc(1, 0, 21, 27, BLANC), bloc(0, 1, 23, 25, BLANC)  # coins rognés
 bloc(2, 1, 19, 25, NUIT), bloc(1, 2, 21, 23, NUIT)
-bloc(2, 2, 19, 22, ROUGE)
+bloc(2, 2, 18, 22, ROUGE)
+for x, y, h in ((10, 2, 1), (19, 9, 2), (6, 23, 1), (14, 23, 1), (19, 23, 1)):  # entailles du bord, comme MCSR Unranked
+    bloc(x, y, 1, h, NUIT)
 for n, mot in enumerate(('TRA', 'INI', 'NG')):
-    x = 2 + (19 - sum(len(L[c][0]) + 1 for c in mot) + 1) // 2
+    x = 2 + (18 - sum(len(L[c][0]) + 1 for c in mot) + 1) // 2
     for c in mot:
         for r, rang in enumerate(L[c]):
             for i, v in enumerate(rang):

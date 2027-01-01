@@ -1,5 +1,5 @@
 plugins { id 'net.fabricmc.fabric-loom-remap' version "${loom_version}" }
-version = '1.2.0'
+version = '1.2.1'
 group = 'fr.ahmed'
 base { archivesName = 'speedrun-training' }
 dependencies {

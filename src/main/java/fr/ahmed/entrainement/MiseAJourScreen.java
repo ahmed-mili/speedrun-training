@@ -26,8 +26,8 @@ final class MiseAJourScreen extends EcranMod {
     public void render(MatrixStack m, int sx, int sy, float d) {
         fond(m, d, 0xB0000000);
         drawCenteredText(m, textRenderer, title, width / 2, 24, Habillage.OR);
-        drawCenteredString(m, textRenderer, Langue.t("La nouvelle version est prête !", "Done! The new version is ready."), width / 2, height / 2 - 16, Habillage.BLANC);
-        drawCenteredString(m, textRenderer, Langue.t("Ferme le jeu puis relance cette instance pour l'utiliser.", "Re-launch this instance for the updated version."), width / 2, height / 2 - 2, Habillage.BLANC);
+        drawCenteredString(m, textRenderer, "Done! The new version is ready.", width / 2, height / 2 - 16, Habillage.BLANC);
+        drawCenteredString(m, textRenderer, "Re-launch this instance for the updated version.", width / 2, height / 2 - 2, Habillage.BLANC);
         super.render(m, sx, sy, d);
     }
 }
