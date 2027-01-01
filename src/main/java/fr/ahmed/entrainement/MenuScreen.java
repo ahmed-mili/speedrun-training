@@ -261,6 +261,9 @@ public class MenuScreen extends EcranMod {
                 textRenderer.drawWithShadow(m, s[0], x + 8, yl, fait ? Habillage.BLANC : Habillage.ETEINT);
                 textRenderer.drawWithShadow(m, s[1], x + width - 8 - textRenderer.getWidth(s[1]), yl, fait ? Habillage.VERT : Habillage.ETEINT);
                 yl += 11;
+                if (s.length < 3 || s[2].isEmpty()) continue;
+                textRenderer.drawWithShadow(m, s[2], x + 14, yl - 1, Habillage.GRIS);
+                yl += 13;
             }
         }
 

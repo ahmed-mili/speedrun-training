@@ -82,6 +82,11 @@ public final class Suivi {
         } else {
             j.sendMessage(new LiteralText(nom + Langue.t(" (record : ", " (record: ") + Maps.temps(avant) + ")").formatted(Formatting.GRAY), false);
         }
+        int m = r.compte() ? Runs.moyenne(map, type) : 0;
+        if (m > 0) {
+            j.sendMessage(new LiteralText(Langue.t("Moyenne des 10 derniers : ", "Average of the last 10: ") + Maps.temps(m)
+                    + Langue.t(", essai n° ", ", run #") + Runs.essais(map, type)).formatted(Formatting.DARK_GRAY), false);
+        }
     }
 
     private static int compter(ServerPlayerEntity j, Item i) {

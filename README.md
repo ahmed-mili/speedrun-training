@@ -20,12 +20,13 @@ Ensuite, rien à faire : le modpack se met à jour tout seul. Quand une version 
 
 - Portails, bastions, blazes et dragon : un clic et tu joues.
 - Tes records pour chaque type de portail, de bastion et de spawner, et pour le one cycle.
+- Sous chaque record, la moyenne de tes 10 derniers essais et leur nombre, pour voir si tu progresses.
 - Un bastion compte avec 10 perles et 10 obsidiennes, les blazes avec 6 bâtons.
 - Sodium, Lithium et LazyDFU pour les performances.
 
 ## English
 
-A Minecraft modpack with the four 1.16.1 speedrun practice maps in one menu, and your record for each drill.
+A Minecraft modpack with the four 1.16.1 speedrun practice maps in one menu, with your record, your recent average and your number of runs for each drill.
 
 1. Install [Modrinth App](https://modrinth.com/app) and sign in to Minecraft.
 2. Download **[Speedrun-Training-1.16.1.mrpack](https://github.com/ahmed-mili/speedrun-training/releases/latest/download/Speedrun-Training-1.16.1.mrpack)**.

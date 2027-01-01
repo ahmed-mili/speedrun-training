@@ -144,7 +144,7 @@ public final class Maps {
         return l;
     }
 
-    /** Une ligne par entraînement d'un monde fermé : {nom, temps}, avec "-" quand il n'y a pas de record. Vide si la map n'est pas connue. */
+    /** Une ligne par entraînement d'un monde fermé : {nom, temps}, avec "-" quand il n'y a pas de record, et la moyenne en troisième si on la connaît. Vide si la map n'est pas connue. */
     public static List<String[]> monde(Path dossier) {
         List<String[]> t = new ArrayList<>();
         Path f = dossier.resolve("data").resolve("command_storage_portal.dat");
@@ -167,7 +167,7 @@ public final class Maps {
     }
 
     private static void ajouter(List<String[]> t, String map, String[] types) {
-        for (String s : types) t.add(new String[]{s, Runs.record(map, s) > 0 ? temps(Runs.record(map, s)) : "-"});
+        for (String s : types) t.add(new String[]{s, Runs.record(map, s) > 0 ? temps(Runs.record(map, s)) : "-", Runs.progres(map, s)});
     }
 
     public static List<String[]> faits(List<String[]> t) {

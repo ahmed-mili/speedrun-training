@@ -62,6 +62,36 @@ public final class Runs {
         }
     }
 
+    /** Nombre d'essais, comptés ou non. */
+    static int essais(String map, String type) {
+        int n = 0;
+        synchronized (RUNS) {
+            for (Run r : RUNS) if (r.map.equals(map) && r.type.equals(type)) n++;
+        }
+        return n;
+    }
+
+    /** Moyenne en ticks des dix derniers essais comptés, 0 s'il y en a moins de deux. */
+    static int moyenne(String map, String type) {
+        int n = 0, total = 0;
+        synchronized (RUNS) {
+            for (int i = RUNS.size() - 1; i >= 0 && n < 10; i--) {
+                Run r = RUNS.get(i);
+                if (!r.map.equals(map) || !r.type.equals(type) || !r.compte()) continue;
+                n++;
+                total += r.ticks;
+            }
+        }
+        return n < 2 ? 0 : Math.round(total / (float) n);
+    }
+
+    /** « moyenne 1:40.20 · 14 essais », vide tant qu'il n'y a pas d'essai. */
+    static String progres(String map, String type) {
+        int n = essais(map, type), m = moyenne(map, type);
+        if (n == 0) return "";
+        return (m == 0 ? "" : Langue.t("moyenne ", "average ") + Maps.temps(m) + " · ") + n + (n > 1 ? Langue.t(" essais", " runs") : Langue.t(" essai", " run"));
+    }
+
     /** Meilleur temps en ticks, 0 s'il n'y en a pas. */
     static int record(String map, String type) {
         int m = 0;
