@@ -55,7 +55,8 @@ public final class Runs {
         RUNS.add(r);
         try {
             Files.createDirectories(FICHIER.getParent());
-            Files.write(FICHIER, (new Gson().toJson(r) + "\n").getBytes(StandardCharsets.UTF_8), StandardOpenOption.CREATE, StandardOpenOption.APPEND);
+            // Le saut de ligne du début isole une ligne coupée par un arrêt brutal.
+            Files.write(FICHIER, ("\n" + new Gson().toJson(r) + "\n").getBytes(StandardCharsets.UTF_8), StandardOpenOption.CREATE, StandardOpenOption.APPEND);
         } catch (IOException e) {
             e.printStackTrace();
         }

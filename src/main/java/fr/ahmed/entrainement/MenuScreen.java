@@ -195,6 +195,13 @@ public class MenuScreen extends EcranMod {
     private static final String VERSION = FabricLoader.getInstance().getModContainer("speedrun-training")
             .map(c -> c.getMetadata().getVersion().getFriendlyString()).orElse("");
 
+    /** Le même état, raccourci s'il ne tient pas dans une petite carte. */
+    private String etat(Carte c, int place) {
+        String s = etat(c);
+        if (textRenderer.getWidth(s) <= place) return s;
+        return c.etat == Etat.TELECHARGE ? c.pourcent + " %" : c.etat == Etat.ERREUR ? Langue.t("Réessayer", "Retry") : Langue.t("Télécharger", "Download");
+    }
+
     private static String etat(Carte c) {
         String mo = String.valueOf(Math.round(c.taille / 1e6));
         switch (c.etat) {
@@ -236,7 +243,7 @@ public class MenuScreen extends EcranMod {
                 int yn = y + (absente || faits > 0 ? 7 : 12);
                 textRenderer.drawWithShadow(m, textRenderer.trimToWidth(fiche.nom, place), x + 44, yn, couleurNom);
                 textRenderer.drawWithShadow(m, textRenderer.trimToWidth(fiche.carte == null ? "" : fiche.carte.dossier, place), x + 44, yn + 11, Habillage.GRIS);
-                if (absente) textRenderer.drawWithShadow(m, textRenderer.trimToWidth(etat(fiche.carte), place), x + 44, y + 29, Habillage.OR);
+                if (absente) textRenderer.drawWithShadow(m, etat(fiche.carte, place), x + 44, y + 29, Habillage.OR);
                 else if (faits > 0) textRenderer.drawWithShadow(m, Maps.nombre(faits), x + 44, y + 29, Habillage.VERT);
                 if (absente) barre(m, x + 44, y + 39, place);
                 return;
