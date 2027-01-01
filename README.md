@@ -8,7 +8,9 @@ Un modpack Minecraft qui réunit les quatre maps d'entraînement du speedrun 1.1
 
 1. Installe [Modrinth App](https://modrinth.com/app) et connecte ton compte Minecraft.
 2. Télécharge **[Speedrun-Training-1.16.1.mrpack](https://github.com/ahmed-mili/speedrun-training/releases/latest/download/Speedrun-Training-1.16.1.mrpack)**.
-3. Double-clique dessus, puis lance l'instance.
+3. Double-clique dessus, choisis **Install anyway**, puis lance l'instance.
+
+Modrinth affiche un avertissement car ce mod est publié ici, sur GitHub, et pas chez eux. Tout le code est dans ce dépôt.
 
 Au premier lancement, le jeu télécharge les maps (50 Mo) depuis les pages de leurs auteurs.
 
@@ -27,7 +29,9 @@ A Minecraft modpack with the four 1.16.1 speedrun practice maps in one menu, and
 
 1. Install [Modrinth App](https://modrinth.com/app) and sign in to Minecraft.
 2. Download **[Speedrun-Training-1.16.1.mrpack](https://github.com/ahmed-mili/speedrun-training/releases/latest/download/Speedrun-Training-1.16.1.mrpack)**.
-3. Double-click it, then launch the instance.
+3. Double-click it, choose **Install anyway**, then launch the instance.
+
+Modrinth shows a warning because this mod is published here on GitHub, not on their site. All the code is in this repository.
 
 The maps are downloaded from their authors on first launch. The modpack updates itself; create an empty `config/speedrun-training/no-update` file to turn that off.
 
