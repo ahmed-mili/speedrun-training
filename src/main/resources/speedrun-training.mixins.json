@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "package": "fr.ahmed.entrainement.mixin",
+  "compatibilityLevel": "JAVA_8",
+  "injectors": { "defaultRequire": 1 },
+  "client": ["ItemStackMixin", "MinecraftClientMixin", "MondeMixin", "TitleScreenMixin"],
+  "mixins": ["FonctionsMixin", "MinecraftServerMixin", "EnderDragonEntityMixin"]
+}

@@ -1,0 +1,9 @@
+version:2567
+autoJump:false
+enableVsync:false
+snooperEnabled:false
+gamma:1.0
+renderDistance:16
+guiScale:3
+maxFps:260
+tutorialStep:none

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "speedrun-training",
+  "version": "${version}",
+  "name": "Speedrun Training",
+  "description": "Practice maps menu for 1.16.1 speedrunning, with your record for each split.",
+  "authors": ["ahmed-mili"],
+  "contact": { "homepage": "https://github.com/ahmed-mili/speedrun-training" },
+  "environment": "client",
+  "entrypoints": { "client": ["fr.ahmed.entrainement.Entrainement"] },
+  "mixins": ["speedrun-training.mixins.json"],
+  "depends": { "minecraft": "1.16.1" }
+}
